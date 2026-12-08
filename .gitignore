@@ -1,0 +1,7 @@
+.env.local
+.env.*.local
+/vendor/
+.phpunit.result.cache
+.phpunit.cache/
+/.php-cs-fixer.cache
+/phpstan.neon.dist.cache

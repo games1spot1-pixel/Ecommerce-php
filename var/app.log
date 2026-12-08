@@ -1,0 +1,1 @@
+[2026-12-08T20:46:35.250611+00:00] store.ERROR: SQLSTATE[HY000]: General error: 1 no such table: products {"type":"PDOException"} []
