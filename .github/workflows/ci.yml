@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo, pdo_sqlite, mbstring
+          coverage: none
+
+      - name: Validate composer.json and lock
+        run: |
+          composer validate --strict
+          composer install --no-interaction --prefer-dist --no-progress
+
+      - name: PSR-12 style check
+        run: composer cs-check
+
+      - name: PHPStan static analysis
+        run: composer stan
+
+      - name: PHPUnit tests
+        run: composer test
+
+      - name: Dependency audit
+        run: composer audit
